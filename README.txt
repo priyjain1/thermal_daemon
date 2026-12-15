@@ -122,7 +122,7 @@ table describes: the limit is interpolated between a sensor's entries and
 moves by step size * limit/unlimit coefficient per sampling period.
   - ITMT trips are controlled by a PID that settles the power limit near
 the trip temperature, with gains scaled to the PL1 range. It is configured
-in /etc/thermald/itmt-pid.xml, installed with Enable 1; with Enable 0 or
+in itmt-pid.xml (searched like thermal-conf.xml), installed with Enable 1; with Enable 0 or
 without the file the previous controller is used.
   - A power limit in force is kept over a change of the adaptive target
 while its trip is still exceeded, instead of resetting PL1 to its maximum.
@@ -130,7 +130,7 @@ while its trip is still exceeded, instead of resetting PL1 to its maximum.
 
 - New platforms: SoC power-limit based thermal control for Qualcomm Glymur,
 Kalambo and Mahua. thermal-conf.xml with these rules is installed by default
-(an existing one is kept). OpenRC service script.
+in /usr/share/thermald (overridden by one in /etc/thermald). OpenRC service script.
 
 - Adaptive mode: answer the firmware's keep-alive requests (IMOK); handle
 NotifyPlatform targets; support more than one GDDV virtual sensor, with
