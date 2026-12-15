@@ -26,7 +26,16 @@
 .SH NAME
 thermal-conf.xml \- Configuration file for thermal daemon
 .SH SYNOPSIS
-$(TDCONFDIR)/etc/thermald/thermal-conf.xml
+/run/thermald/thermal-conf.xml
+.br
+/etc/thermald/thermal-conf.xml
+.br
+/usr/local/share/thermald/thermal-conf.xml
+.br
+/usr/share/thermald/thermal-conf.xml
+.PP
+The first file found, in the order above, is used. The default file is
+installed in /usr/share/thermald; copy it to /etc/thermald to customize it.
 
 .SH DESCRIPTION
 .B thermal-conf.xml
